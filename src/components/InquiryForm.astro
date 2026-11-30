@@ -1,0 +1,156 @@
+---
+const needs = ['A new website', 'A redesign of my current site', 'A one-page launch site', 'Not sure yet'];
+const timelines = ['As soon as possible', 'Within a month', 'In the next few months', 'Just exploring'];
+---
+
+<form class="contact-form" id="inquiry-form" novalidate>
+	<div class="field-row">
+		<div class="field">
+			<label for="if-name">Your name <span aria-hidden="true">*</span></label>
+			<input id="if-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+		</div>
+		<div class="field">
+			<label for="if-email">Email <span aria-hidden="true">*</span></label>
+			<input id="if-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+		</div>
+	</div>
+	<div class="field-row">
+		<div class="field">
+			<label for="if-business">Business name <span aria-hidden="true">*</span></label>
+			<input id="if-business" name="business" type="text" autocomplete="organization" maxlength="120" required />
+		</div>
+		<div class="field">
+			<label for="if-website">Current website <span class="optional">(if you have one)</span></label>
+			<input
+				id="if-website"
+				name="current_site"
+				type="text"
+				inputmode="url"
+				autocapitalize="off"
+				spellcheck="false"
+				maxlength="253"
+				placeholder="yourbusiness.com"
+			/>
+		</div>
+	</div>
+	<div class="field-row">
+		<div class="field">
+			<label for="if-need">What do you need?</label>
+			<select id="if-need" name="need">
+				<option value="">Choose one</option>
+				{needs.map((n) => <option value={n}>{n}</option>)}
+			</select>
+		</div>
+		<div class="field">
+			<label for="if-timeline">When do you need it?</label>
+			<select id="if-timeline" name="timeline">
+				<option value="">Choose one</option>
+				{timelines.map((t) => <option value={t}>{t}</option>)}
+			</select>
+		</div>
+	</div>
+	<div class="field">
+		<label for="if-message">Tell us about your business and your goals <span aria-hidden="true">*</span></label>
+		<textarea
+			id="if-message"
+			name="message"
+			rows="5"
+			maxlength="4000"
+			required
+			placeholder="What you do, who your customers are, and what you'd like the website to accomplish."
+		></textarea>
+	</div>
+
+	<!-- Spam trap: hidden from people, often filled in by bots. -->
+	<div class="hp" aria-hidden="true">
+		<label for="if-company-url">Company URL</label>
+		<input id="if-company-url" name="company_url" type="text" tabindex="-1" autocomplete="off" />
+	</div>
+
+	<button class="btn btn-primary" type="submit">Send my project details</button>
+	<p class="form-consent">
+		We'll reply within one business day. Your details are only used to respond to you. See our
+		<a href="/privacy/">privacy policy</a>.
+	</p>
+	<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+	import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../config';
+
+	declare global {
+		interface Window {
+			gtag?: (...args: unknown[]) => void;
+		}
+	}
+
+	const form = document.getElementById('inquiry-form') as HTMLFormElement;
+	const status = form.querySelector('.form-status') as HTMLParagraphElement;
+	const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+	const thanks = "Thanks! We've got your project details and will be in touch within one business day.";
+
+	const setStatus = (message: string, kind: 'error' | 'success' | '') => {
+		status.textContent = message;
+		status.dataset.kind = kind;
+	};
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const value = (key: string) => String(data.get(key) ?? '').trim();
+
+		// Bots fill the hidden field; pretend it worked and drop it.
+		if (value('company_url')) {
+			form.reset();
+			setStatus(thanks, 'success');
+			return;
+		}
+
+		for (const name of ['name', 'email', 'business', 'message']) {
+			const input = form.elements.namedItem(name) as HTMLInputElement;
+			if (!value(name) || !input.checkValidity()) {
+				const label = form.querySelector(`label[for="${input.id}"]`)?.firstChild?.textContent?.trim();
+				setStatus(name === 'email' ? 'Please enter a valid email address.' : `Please fill in "${label}".`, 'error');
+				input.focus();
+				return;
+			}
+		}
+
+		button.disabled = true;
+		setStatus('Sending…', '');
+
+		try {
+			const response = await fetch(`${SUPABASE_URL}/rest/v1/rda_inquiries`, {
+				method: 'POST',
+				headers: {
+					apikey: SUPABASE_PUBLISHABLE_KEY,
+					'Content-Type': 'application/json',
+					Prefer: 'return=minimal',
+				},
+				body: JSON.stringify({
+					name: value('name'),
+					email: value('email'),
+					business_name: value('business'),
+					current_site: value('current_site') || null,
+					need: value('need') || null,
+					timeline: value('timeline') || null,
+					message: value('message'),
+					source: 'homepage',
+				}),
+			});
+
+			if (!response.ok) {
+				throw new Error(`Inquiry failed: ${response.status}`);
+			}
+
+			form.reset();
+			setStatus(thanks, 'success');
+			window.gtag?.('event', 'generate_lead', { form: 'project_inquiry' });
+		} catch (error) {
+			console.error(error);
+			setStatus('Something went wrong sending your details. Please try again in a moment.', 'error');
+		} finally {
+			button.disabled = false;
+		}
+	});
+</script>

@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+---
+
+<header class="site-header">
+	<div class="container">
+		<a class="brand" href="/">
+			<Image src={logo} alt="" width={36} height={36} />
+			<span>Rapid<strong>Design</strong>Agency</span>
+		</a>
+		<nav class="nav" aria-label="Main">
+			<a href="/#why">Why us</a>
+			<a href="/#packages">Packages</a>
+			<a href="/#process">Process</a>
+			<a href="/#faq">FAQ</a>
+			<a class="btn btn-primary" href="/#start"><span class="nav-long">Start a </span>project</a>
+		</nav>
+	</div>
+</header>

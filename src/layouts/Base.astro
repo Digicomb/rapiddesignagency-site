@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Google Analytics 4. Set a measurement ID to turn it on; only loaded on production builds.
+const gaId = '';
+const loadAnalytics = import.meta.env.PROD && gaId !== '';
+
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: 'Rapid Design Agency',
+	url: 'https://rapiddesignagency.com',
+	logo: new URL('/apple-touch-icon.png', Astro.site).href,
+	description,
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" content="#16112b" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Rapid Design Agency" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content="en_US" />
+
+		<slot name="head" />
+
+		<script type="application/ld+json" set:html={JSON.stringify(organization)} />
+
+		{
+			loadAnalytics && (
+				<>
+					<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+					<script is:inline define:vars={{ gaId }}>
+						window.dataLayer = window.dataLayer || [];
+						window.gtag = function () {
+							dataLayer.push(arguments);
+						};
+						gtag('js', new Date());
+						gtag('config', gaId);
+					</script>
+				</>
+			)
+		}
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

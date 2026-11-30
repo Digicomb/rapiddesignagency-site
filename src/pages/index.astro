@@ -1,0 +1,319 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LaunchArt from '../components/LaunchArt.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+
+const reasons = [
+	{
+		title: 'Live in days, not months',
+		body: 'A focused process and a small, experienced team mean your site goes from first call to launch in days. No drawn-out agency timelines.',
+		icon: 'M13 2 4 14h7l-1 8 9-12h-7Z',
+	},
+	{
+		title: 'Fixed price, up front',
+		body: 'You get one clear price before work starts, based on the pages and features you need. No hourly billing and no surprise invoices.',
+		icon: 'M12 3v18M16.5 7.5c0-1.9-2-3-4.5-3s-4.5 1.2-4.5 3.2c0 4.6 9 2.4 9 7.1 0 2-2 3.2-4.5 3.2s-4.5-1.1-4.5-3',
+	},
+	{
+		title: 'Designed for your brand',
+		body: 'Your site is designed around your business, colors and customers, so it looks like you, not like a template everyone else is using.',
+		icon: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.4-1-1.6-1-3 0-.8.6-1.4 1.5-1.4H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8ZM7.5 11.5h0M10 7.5h0M14.5 7.5h0',
+	},
+	{
+		title: 'Fast on every device',
+		body: 'Mobile-first and built to load quickly, because most of your customers will see your site on a phone, and slow sites lose them.',
+		icon: 'M8 3h8v18H8zM11 18h2',
+	},
+	{
+		title: 'Ready to be found',
+		body: 'Page titles, descriptions, a sitemap and clean structure are built in from day one, so search engines can find and understand your site.',
+		icon: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM21 21l-5-5',
+	},
+	{
+		title: 'Launch handled',
+		body: 'We take care of the technical details: domain setup, secure hosting, SSL, a working contact form and analytics. You just share the link.',
+		icon: 'M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M12 15l-3-3c1.5-4.5 5-8 11-8 0 6-3.5 9.5-8 11ZM14.5 9.5h0',
+	},
+];
+
+const packages = [
+	{
+		name: 'Launch Page',
+		time: 'Live in about 3–5 business days',
+		blurb: 'A polished one-page site for a new business, a single service, an event or a product launch.',
+		features: ['One custom-designed page', 'Sections for services, about and contact', 'Contact form with email alerts', 'Mobile-first, fast-loading design'],
+		featured: false,
+	},
+	{
+		name: 'Business Site',
+		time: 'Live in about 1–2 weeks',
+		blurb: 'Our most popular package: a complete small business website with room to tell your story.',
+		features: ['Up to 5 custom pages', 'Services, about, contact and more', 'Contact form with email alerts', 'Search-ready structure and sitemap'],
+		featured: true,
+	},
+	{
+		name: 'Custom Build',
+		time: 'Timeline set together',
+		blurb: 'More pages or more moving parts, like booking, menus, galleries or integrations with tools you already use.',
+		features: ['As many pages as you need', 'Booking, forms and integrations', 'Content migration from your old site', 'A plan built around your launch date'],
+		featured: false,
+	},
+];
+
+const included = [
+	'Custom design for your brand',
+	'Mobile-friendly, fast-loading pages',
+	'Revisions before launch',
+	'Contact form with email alerts',
+	'Search-ready titles and sitemap',
+	'Domain and SSL setup',
+	'Analytics so you can see visitors',
+	'Launch support and a walkthrough',
+];
+
+const audiences = [
+	'New businesses that need to look established from day one',
+	'Owners whose current site is outdated, slow or embarrassing',
+	'Service businesses that need customers to call, book or request a quote',
+	'Anyone with a launch date who can’t wait months for an agency',
+];
+
+const steps = [
+	{
+		title: 'Kickoff call',
+		body: 'A quick conversation about your business, your customers and what the site needs to do. You get a fixed quote right after.',
+	},
+	{
+		title: 'Design preview',
+		body: 'Within days you see a first design of your homepage. You tell us what you love and what to change.',
+	},
+	{
+		title: 'Build and refine',
+		body: 'We build the full site, add your content and polish the details until you’re happy with every page.',
+	},
+	{
+		title: 'Launch',
+		body: 'We connect your domain, switch on security and analytics, and walk you through your new site. You’re live.',
+	},
+];
+
+const faqs = [
+	{
+		q: 'How fast can my site really be live?',
+		a: 'A one-page Launch Page is typically live in about 3–5 business days, and a Business Site in about 1–2 weeks. The biggest factor is how quickly we get your content and feedback, so we keep the process simple and tell you exactly what we need up front.',
+	},
+	{
+		q: 'How much does a website cost?',
+		a: 'Each package has a fixed price, quoted after a short kickoff call once we know the pages and features you need. You’ll know the full cost before any work begins, with no hourly billing.',
+	},
+	{
+		q: 'What do I need to provide?',
+		a: 'Your logo (if you have one), the basics about your services, and any photos you’d like to use. Don’t have everything? We can help shape your text, suggest images and work with what you have.',
+	},
+	{
+		q: 'What do you build sites with?',
+		a: 'Whatever fits your project best. Most small business sites are built as fast, secure, modern sites that need very little maintenance. If you need to edit content often yourself, we’ll recommend an approach that makes that easy.',
+	},
+	{
+		q: 'Who owns the website?',
+		a: 'You do. Your domain, your content and your design belong to your business. If you ever want to move on, we’ll hand everything over.',
+	},
+	{
+		q: 'What about hosting and changes after launch?',
+		a: 'Every launch includes setting up secure hosting for your site. For ongoing hosting, updates and changes after launch, we offer a simple monthly care plan, or we can hand the site over to you or your team.',
+	},
+	{
+		q: 'Can you redesign my existing website?',
+		a: 'Yes. We’ll review what’s working on your current site, carry over the content worth keeping, and launch a faster, better-looking version, with redirects so you don’t lose search traffic.',
+	},
+];
+
+const iconProps = {
+	width: 24,
+	height: 24,
+	viewBox: '0 0 24 24',
+	fill: 'none',
+	stroke: 'currentColor',
+	'stroke-width': 1.8,
+	'stroke-linecap': 'round',
+	'stroke-linejoin': 'round',
+};
+---
+
+<Base
+	title="Rapid Design Agency | Small business websites, live in days"
+	description="Rapid Design Agency designs, builds and launches fast, professional websites for small businesses in days, not months. Fixed prices, quoted up front."
+>
+	<SiteHeader />
+
+	<main>
+		<section class="hero">
+			<div class="container hero-grid">
+				<div class="hero-body">
+					<span class="eyebrow">Rapid website design for small business</span>
+					<h1>A professional website, <em>live in days.</em></h1>
+					<p>
+						We design, build and launch a fast, modern website for your business without the months-long agency process.
+						One fixed price, a quick turnaround, and a site you’re proud to share.
+					</p>
+					<div class="hero-actions">
+						<a class="btn btn-primary" href="#start">Start your project</a>
+						<a class="btn btn-ghost" href="#process">See how it works</a>
+					</div>
+					<p class="hero-note">Fixed-price packages. <strong>Most sites live in under two weeks.</strong></p>
+				</div>
+				<LaunchArt />
+			</div>
+		</section>
+
+		<section class="section" id="why">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow">Why Rapid Design Agency</span>
+					<h2>Everything you want from an agency, without the wait</h2>
+					<p class="lead">
+						Custom design and careful work, delivered on a timeline that matches how small businesses actually run.
+					</p>
+				</div>
+				<div class="cards">
+					{
+						reasons.map((r) => (
+							<div class="card">
+								<div class="icon-badge" aria-hidden="true">
+									<svg {...iconProps}>
+										<path d={r.icon} />
+									</svg>
+								</div>
+								<h3>{r.title}</h3>
+								<p>{r.body}</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section section-soft">
+			<div class="container split">
+				<div>
+					<span class="eyebrow">Who it’s for</span>
+					<h2>For businesses that need a great website, soon.</h2>
+					<p class="lead">
+						Your website is often a customer’s first impression. It should look sharp, load fast and make it easy to get
+						in touch, and it shouldn’t take a season to build.
+					</p>
+				</div>
+				<ul class="checklist" role="list">
+					{audiences.map((a) => <li>{a}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="section" id="packages">
+			<div class="container">
+				<div class="section-head center">
+					<span class="eyebrow">Packages</span>
+					<h2>Pick the size of site you need</h2>
+					<p class="lead">Every package is a fixed price, quoted up front after a short kickoff call.</p>
+				</div>
+				<div class="packages">
+					{
+						packages.map((p) => (
+							<div class:list={['package', { featured: p.featured }]}>
+								{p.featured && <span class="package-badge">Most popular</span>}
+								<h3>{p.name}</h3>
+								<span class="package-time">{p.time}</span>
+								<p>{p.blurb}</p>
+								<ul role="list">
+									{p.features.map((f) => (
+										<li>{f}</li>
+									))}
+								</ul>
+								<a class:list={['btn', p.featured ? 'btn-primary' : 'btn-outline']} href="#start" data-need={p.name}>
+									Get a quote
+								</a>
+							</div>
+						))
+					}
+				</div>
+				<div class="included">
+					<h3>Included in every package</h3>
+					<ul role="list">
+						{included.map((i) => <li>{i}</li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section-soft" id="process">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow">How it works</span>
+					<h2>From kickoff to launch in four steps</h2>
+				</div>
+				<ol class="steps" role="list">
+					{
+						steps.map((s, i) => (
+							<li class="step">
+								<span class="step-num">{i + 1}</span>
+								<h3>{s.title}</h3>
+								<p>{s.body}</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<section class="section" id="faq">
+			<div class="container">
+				<div class="section-head">
+					<span class="eyebrow">Questions</span>
+					<h2>Frequently asked questions</h2>
+				</div>
+				<div class="faq">
+					{
+						faqs.map((f) => (
+							<details>
+								<summary>{f.q}</summary>
+								<p>{f.a}</p>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section cta" id="start">
+			<div class="container">
+				<span class="eyebrow">Start your project</span>
+				<h2>Tell us about your website</h2>
+				<p class="lead">
+					Share a few details and we’ll set up a short kickoff call. You’ll get a fixed quote and a launch timeline, with
+					no obligation.
+				</p>
+				<InquiryForm />
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Base>
+
+<script>
+	// "Get a quote" on a package preselects the matching need in the inquiry form.
+	const needFor: Record<string, string> = {
+		'Launch Page': 'A one-page launch site',
+		'Business Site': 'A new website',
+		'Custom Build': 'A new website',
+	};
+	document.querySelectorAll<HTMLAnchorElement>('a[data-need]').forEach((link) => {
+		link.addEventListener('click', () => {
+			const select = document.getElementById('if-need') as HTMLSelectElement | null;
+			const need = needFor[link.dataset.need ?? ''];
+			if (select && need) select.value = need;
+		});
+	});
+</script>
